@@ -18,12 +18,18 @@ export default function DashboardPage() {
 
   const getSubscriptionColor = (type: string): string => {
     const colors: Record<string, string> = {
-      free: '#6B7280',
-      pro: '#3B82F6',
-      school: '#10B981',
-      university: '#F59E0B'
+      // Nombres actualizados en español
+      'Gratuito': '#94A3B8', // Gris elegante para usuarios gratuitos
+      'Premium': '#3B82F6',  // Azul vibrante para premium
+      'Institucional': '#10B981', // Verde para instituciones educativas
+      'Enterprise': '#F59E0B', // Naranja para empresas
+      // Compatibilidad con nombres anteriores
+      'free': '#94A3B8',
+      'pro': '#3B82F6',
+      'school': '#10B981',
+      'university': '#F59E0B'
     };
-    return colors[type] || '#6B7280';
+    return colors[type] || '#94A3B8';
   };
 
   return (
@@ -133,10 +139,10 @@ export default function DashboardPage() {
                 value: sub.count,
                 color: getSubscriptionColor(sub.type)
               })) || [
-                { name: 'Free', value: 15000, color: '#6B7280' },
-                { name: 'Pro', value: 5000, color: '#3B82F6' },
-                { name: 'School', value: 3000, color: '#10B981' },
-                { name: 'University', value: 2000, color: '#F59E0B' }
+                { name: 'Gratuito', value: 46800, color: '#94A3B8' },
+                { name: 'Premium', value: 11700, color: '#3B82F6' },
+                { name: 'Institucional', value: 4550, color: '#10B981' },
+                { name: 'Enterprise', value: 1950, color: '#F59E0B' }
               ]}
               height={300}
               loading={kpisLoading}

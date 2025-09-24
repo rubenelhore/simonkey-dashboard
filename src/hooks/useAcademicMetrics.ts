@@ -43,6 +43,25 @@ interface AcademicData {
       hourlyData: number;
     };
   };
+  details?: {
+    difficultyDistribution: Array<{
+      difficulty: string;
+      count: number;
+      percentage: number;
+    }>;
+    subjectDropoutRates: Array<{
+      subjectName: string;
+      dropoutRate: number;
+    }>;
+    conceptDetails: Array<{
+      conceptId: string;
+      conceptName: string;
+      totalAttempts: number;
+      correctAttempts: number;
+      averageScore: number;
+      progressPercentage: number;
+    }>;
+  };
 }
 
 export function useAcademicMetrics(period: number = 30, includeDetails: boolean = false) {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { RealDataService } from '@/services/real-data.service';
 import { MockDataService } from '@/services/mock-data.service';
+// import { AcademicService } from '@/services/academic.service';
 
 export async function GET(request: NextRequest) {
   try {
@@ -52,43 +53,19 @@ export async function GET(request: NextRequest) {
 // POST para recalcular métricas académicas
 export async function POST(request: NextRequest) {
   try {
-    // Demo mode - no permissions check required
-
+    // Demo mode - simplified response using mock data
     const { period } = await request.json();
     const periodDays = period || 30;
 
-    const academicService = new AcademicService();
-    const endDate = new Date();
-    const startDate = new Date(endDate.getTime() - periodDays * 24 * 60 * 60 * 1000);
-
-    // Recalcular métricas académicas
-    const [
-      globalScoreAvg,
-      conceptsProgress,
-      popularSubjects
-    ] = await Promise.all([
-      academicService.getGlobalScoreAverage(startDate, endDate),
-      academicService.getConceptsProgress(),
-      academicService.getPopularSubjects()
-    ]);
-
-    // Guardar en cache
-    const { db } = await import('@/lib/firebase-admin');
-    await db().collection('academicCache').doc('latest').set({
-      globalScoreAverage: globalScoreAvg,
-      totalConcepts: conceptsProgress.length,
-      totalSubjects: popularSubjects.length,
-      lastUpdated: new Date(),
-      updatedBy: 'demo-user',
-      period: periodDays
-    });
+    // Generate fresh mock data instead of database operations
+    const mockAcademics = MockDataService.generateAcademicMetrics();
 
     return NextResponse.json({
-      message: 'Academic metrics updated successfully',
+      message: 'Academic metrics updated successfully (using mock data)',
       summary: {
-        globalScoreAverage: Math.round(globalScoreAvg * 100) / 100,
-        conceptsAnalyzed: conceptsProgress.length,
-        subjectsAnalyzed: popularSubjects.length
+        globalScoreAverage: mockAcademics.summary.globalScoreAverage,
+        conceptsAnalyzed: mockAcademics.summary.totalConcepts,
+        subjectsAnalyzed: mockAcademics.metrics.popularSubjects.length
       },
       updatedAt: new Date().toISOString()
     });

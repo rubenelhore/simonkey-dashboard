@@ -2,6 +2,7 @@
 
 import { Fragment } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Dialog, Transition } from '@headlessui/react';
 import {
@@ -39,9 +40,16 @@ export function Sidebar({ open, setOpen }: SidebarProps) {
   const SidebarContent = () => (
     <div className="flex h-full flex-col">
       {/* Logo */}
-      <div className="flex h-16 shrink-0 items-center px-6">
-        <h1 className="text-xl font-bold text-foreground">
-          Simonkey Dashboard
+      <div className="flex h-16 shrink-0 items-center px-6 gap-3">
+        <Image
+          src="/images/favicon.svg"
+          alt="Simonkey Logo"
+          width={32}
+          height={32}
+          className="flex-shrink-0"
+        />
+        <h1 className="text-2xl font-bold font-poppins bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          Simonkey
         </h1>
       </div>
 

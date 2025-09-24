@@ -162,7 +162,7 @@ export function Header({ onMenuClick }: HeaderProps) {
             <DropdownMenuContent className="w-56" align="end" forceMount>
               <div className="flex items-center justify-start gap-2 p-2">
                 <div className="flex flex-col space-y-1 leading-none">
-                  <p className="font-medium text-sm">Simonkey Dashboard</p>
+                  <p className="font-medium text-sm font-poppins bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Simonkey</p>
                   <p className="text-xs text-muted-foreground">
                     Demo para portafolio
                   </p>

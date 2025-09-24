@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
+  trailingSlash: true,
+  distDir: 'out',
   env: {
     // Server-side Firebase Admin SDK
     FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID,

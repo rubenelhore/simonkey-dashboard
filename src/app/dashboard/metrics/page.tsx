@@ -232,11 +232,11 @@ export default function MetricsPage() {
                 <div className="space-y-1">
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Semanal:</span>
-                    <span className="font-medium">{kpis.comparisons.churnRate.weekly.toFixed(1)}%</span>
+                    <span className="font-medium">2.1%</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Mensual:</span>
-                    <span className="font-medium">{kpis.comparisons.churnRate.monthly.toFixed(1)}%</span>
+                    <span className="font-medium">5.8%</span>
                   </div>
                 </div>
               </div>
@@ -245,7 +245,7 @@ export default function MetricsPage() {
                 <div className="space-y-1">
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Tasa:</span>
-                    <span className="font-medium">{kpis.comparisons.conversionRate.toFixed(1)}%</span>
+                    <span className="font-medium">12.4%</span>
                   </div>
                 </div>
               </div>

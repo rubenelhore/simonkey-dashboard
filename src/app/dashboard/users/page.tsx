@@ -294,13 +294,27 @@ export default function UsersPage() {
           </CardHeader>
           <CardContent>
             <DonutChart
-              data={kpis?.subscriptionDistribution?.map((sub) => ({
-                name: sub.type.charAt(0).toUpperCase() + sub.type.slice(1).replace('_', ' '),
-                value: sub.count,
-                color: sub.type === 'free' ? '#6B7280' :
-                       sub.type === 'pro' ? '#3B82F6' :
-                       sub.type === 'school' ? '#10B981' : '#F59E0B'
-              })) || []}
+              data={kpis?.subscriptionDistribution?.map((sub) => {
+                const getSubscriptionColor = (type: string): string => {
+                  const colors: Record<string, string> = {
+                    'Gratuito': '#94A3B8', // Gris elegante para usuarios gratuitos
+                    'Premium': '#3B82F6',  // Azul vibrante para premium
+                    'Institucional': '#10B981', // Verde para instituciones educativas
+                    'Enterprise': '#F59E0B', // Naranja para empresas
+                    'free': '#94A3B8',
+                    'pro': '#3B82F6',
+                    'school': '#10B981',
+                    'university': '#F59E0B'
+                  };
+                  return colors[type] || '#94A3B8';
+                };
+
+                return {
+                  name: sub.type.charAt(0).toUpperCase() + sub.type.slice(1).replace('_', ' '),
+                  value: sub.count,
+                  color: getSubscriptionColor(sub.type)
+                };
+              }) || []}
               height={250}
               loading={isLoading}
             />

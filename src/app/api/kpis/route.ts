@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { RealDataService } from '@/services/real-data.service';
 import { MockDataService } from '@/services/mock-data.service';
+// import { KPIService } from '@/services/kpi.service';
 
 export async function GET(request: NextRequest) {
   try {
@@ -96,31 +97,16 @@ export async function GET(request: NextRequest) {
 // POST para actualizar métricas manualmente (demo mode)
 export async function POST(request: NextRequest) {
   try {
-    // Demo mode - no admin check required
-
-    const kpiService = new KPIService();
-    const today = new Date();
-
-    // Forzar recálculo de métricas
-    const [dau, wau, mau] = await Promise.all([
-      kpiService.getDailyActiveUsers(today),
-      kpiService.getWeeklyActiveUsers(today),
-      kpiService.getMonthlyActiveUsers(today)
-    ]);
-
-    // Guardar en cache/metrics collection
-    const { db } = await import('@/lib/firebase-admin');
-    await db().collection('metricsCache').doc('latest').set({
-      dau,
-      wau,
-      mau,
-      lastUpdated: new Date(),
-      updatedBy: 'demo-user'
-    });
+    // Demo mode - simplified response using mock data
+    const mockUsers = MockDataService.generateActiveUsers();
 
     return NextResponse.json({
-      message: 'Metrics updated successfully',
-      metrics: { dau, wau, mau },
+      message: 'Metrics updated successfully (using mock data)',
+      metrics: {
+        dau: mockUsers.dau,
+        wau: mockUsers.wau,
+        mau: mockUsers.mau
+      },
       updatedAt: new Date().toISOString()
     });
 

@@ -123,7 +123,7 @@ export default function SettingsPage() {
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">Dominio</label>
-                <Input defaultValue="simonkey.com" />
+                <Input defaultValue="simonkey.ai" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">Zona Horaria</label>
@@ -163,7 +163,7 @@ export default function SettingsPage() {
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">Email</label>
-                <Input defaultValue="admin@simonkey.com" />
+                <Input defaultValue="admin@simonkey.ai" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">Teléfono</label>

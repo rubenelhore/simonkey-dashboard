@@ -34,6 +34,25 @@ interface KPIData {
       wau: number;
     }>;
   };
+  comparisons?: {
+    periodComparison: Array<{
+      metric: string;
+      currentPeriod: number;
+      previousPeriod: number;
+      change: number;
+      changeType: 'increase' | 'decrease' | 'neutral';
+    }>;
+    retention: {
+      day7: {
+        retentionRate: number;
+        change: number;
+      };
+      day30: {
+        retentionRate: number;
+        change: number;
+      };
+    };
+  };
   metadata: {
     period: number;
     timestamp: string;

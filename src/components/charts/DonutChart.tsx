@@ -13,7 +13,16 @@ interface DonutChartProps {
   className?: string;
 }
 
-const DEFAULT_COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4'];
+const DEFAULT_COLORS = [
+  '#3B82F6', // Azul vibrante
+  '#10B981', // Verde esmeralda
+  '#F59E0B', // Naranja ámbar
+  '#EF4444', // Rojo coral
+  '#8B5CF6', // Morado violeta
+  '#06B6D4', // Cian
+  '#94A3B8', // Gris elegante
+  '#EC4899', // Rosa fucsia
+];
 
 export function DonutChart({ data, height = 300, loading, className }: DonutChartProps) {
   if (loading) {
