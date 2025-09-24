@@ -1,0 +1,104 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Reglas para colecciones principales de la app Simonkey
+    match /users/{userId} {
+      allow read: if request.auth != null &&
+                     (request.auth.uid == userId ||
+                      hasRole('admin') ||
+                      hasRole('analyst'));
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /studySessions/{sessionId} {
+      allow read: if request.auth != null &&
+                     (resource.data.userId == request.auth.uid ||
+                      hasRole('admin') ||
+                      hasRole('analyst'));
+      allow write: if request.auth != null &&
+                      request.auth.uid == resource.data.userId;
+    }
+
+    match /quizResults/{resultId} {
+      allow read: if request.auth != null &&
+                     (resource.data.userId == request.auth.uid ||
+                      hasRole('admin') ||
+                      hasRole('analyst'));
+      allow write: if request.auth != null &&
+                      request.auth.uid == resource.data.userId;
+    }
+
+    // Reglas para el dashboard
+    match /dashboardUsers/{userId} {
+      allow read: if request.auth != null &&
+                     (request.auth.uid == userId || hasRole('admin'));
+      allow write: if request.auth != null && hasRole('admin');
+    }
+
+    match /dailyMetrics/{date} {
+      allow read: if request.auth != null &&
+                     (hasRole('admin') || hasRole('analyst') || hasRole('viewer'));
+      allow write: if false; // Solo Firebase Functions pueden escribir
+    }
+
+    match /weeklyMetrics/{weekId} {
+      allow read: if request.auth != null &&
+                     (hasRole('admin') || hasRole('analyst') || hasRole('viewer'));
+      allow write: if false; // Solo Firebase Functions pueden escribir
+    }
+
+    match /monthlyMetrics/{monthId} {
+      allow read: if request.auth != null &&
+                     (hasRole('admin') || hasRole('analyst') || hasRole('viewer'));
+      allow write: if false; // Solo Firebase Functions pueden escribir
+    }
+
+    match /metricsCache/{cacheId} {
+      allow read: if request.auth != null &&
+                     (hasRole('admin') || hasRole('analyst') || hasRole('viewer'));
+      allow write: if request.auth != null && hasRole('admin');
+    }
+
+    match /academicCache/{cacheId} {
+      allow read: if request.auth != null &&
+                     (hasRole('admin') || hasRole('analyst') || hasRole('viewer'));
+      allow write: if request.auth != null &&
+                     (hasRole('admin') || hasRole('analyst'));
+    }
+
+    match /reports/{reportId} {
+      allow read: if request.auth != null &&
+                     (hasRole('admin') || hasRole('manager') || hasRole('analyst'));
+      allow write: if false; // Solo Firebase Functions pueden escribir
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if request.auth != null &&
+                     resource.data.userId == request.auth.uid;
+      allow write: if request.auth != null &&
+                      request.auth.uid == resource.data.userId &&
+                      request.resource.data.keys().hasOnly(['read', 'readAt']);
+    }
+
+    match /errorLogs/{logId} {
+      allow read: if request.auth != null && hasRole('admin');
+      allow write: if false; // Solo Firebase Functions pueden escribir
+    }
+
+    // Funciones auxiliares
+    function hasRole(role) {
+      return request.auth != null &&
+             request.auth.token.role == role;
+    }
+
+    function hasDashboardAccess() {
+      return request.auth != null &&
+             request.auth.token.dashboardAccess == true;
+    }
+
+    function hasPermission(permission) {
+      return request.auth != null &&
+             permission in request.auth.token.permissions;
+    }
+  }
+}
